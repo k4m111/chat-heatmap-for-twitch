@@ -56,7 +56,7 @@ Please open an issue in this extension's GitHub repository.
 
 最終更新日：2026 年 12 月 20 日
 
-Chat Heatmap for Twitch（以下「この拡張機能」）は、Twitch の動画でチャットが盛り上がった場面を表示します。このポリシーでは、この拡張機能が何を読み取り、何を保存し、何をしないかを説明します。
+チャット盛り上がりマップ for Twitch（英語名 Chat Heatmap for Twitch。以下「この拡張機能」）は、Twitch の動画でチャットが盛り上がった場面を表示します。このポリシーでは、この拡張機能が何を読み取り、何を保存し、何をしないかを説明します。
 
 ## 読み取るもの
 

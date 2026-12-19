@@ -1,5 +1,5 @@
 {
-  "extName": { "message": "Chat Heatmap for Twitch" },
+  "extName": { "message": "チャット盛り上がりマップ for Twitch" },
   "extDesc": { "message": "チャットが盛り上がった場面がひと目でわかる。Twitch のアーカイブのシークバーに、チャットの山・盛り上がりの印・クリップの印を出します。" },
   "actionTitle": { "message": "チャット盛り上がりマップ" }
 }

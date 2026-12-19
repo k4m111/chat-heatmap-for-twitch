@@ -1,4 +1,6 @@
-# Chat Heatmap for Twitch
+# チャット盛り上がりマップ for Twitch
+
+英語名：Chat Heatmap for Twitch
 
 **チャットが盛り上がった場面がひと目でわかり、そこへすぐ飛べる拡張機能です。**
 
