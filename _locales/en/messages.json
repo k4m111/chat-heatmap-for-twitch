@@ -1,0 +1,5 @@
+{
+  "extName": { "message": "Chat Heatmap for Twitch" },
+  "extDesc": { "message": "See where the chat went wild. Adds a chat heatmap, top hype moments and clip marks to the seek bar of Twitch videos." },
+  "actionTitle": { "message": "Chat Heatmap" }
+}

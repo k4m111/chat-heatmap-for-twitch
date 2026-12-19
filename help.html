@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Chat Heatmap for Twitch</title><style>
+:root{--fg:#1f1f23;--sub:#5c5c66;--line:#e4e4ea;--acc:#9147ff;--bg:#fff}
+@media (prefers-color-scheme:dark){:root{--fg:#efeff1;--sub:#adadb8;--line:#35353b;--bg:#18181b}}
+body{font:15px/1.75 system-ui,"Segoe UI","Yu Gothic UI",sans-serif;color:var(--fg);background:var(--bg);margin:0}
+main{max-width:720px;margin:0 auto;padding:32px 24px 64px}
+header{display:flex;align-items:center;gap:12px;margin-bottom:8px}header img{width:40px;height:40px}
+h1{font-size:22px;margin:0}h2{font-size:18px;margin:32px 0 8px;padding-top:8px;border-top:1px solid var(--line)}
+p,li{color:var(--fg)}.sub{color:var(--sub)}kbd{border:1px solid var(--line);border-radius:4px;padding:0 6px;font:13px ui-monospace,Consolas,monospace}
+.sw{color:var(--sub);font-size:13px}.sw a{color:var(--acc);cursor:pointer;margin-left:8px}
+[data-l]{display:none}html[lang=ja] [data-l=ja],html[lang=en] [data-l=en]{display:block}
+</style></head><body><main>
+<header><img src="icons/icon128.png" alt=""><h1>Chat Heatmap for Twitch</h1></header>
+<div class="sw">日本語 / English <a id="toJa">日本語</a><a id="toEn">English</a></div>
+
+<section data-l="ja">
+<h2 id="usage">使い方</h2>
+<p>Twitch のアーカイブ（twitch.tv/videos/…）を開くと、シークバーのすぐ上にチャットの量の山が出ます。山の高さは 1 分間に書かれたコメントの数（毎分）で、高いところほどチャットが盛り上がった場面です。山は Twitch の操作バーと一緒に出たり消えたりします。</p>
+<ul>
+<li><b>盛り上がりの印</b>（① ② ③…）：毎分が多かった上位の場面で、山の頂上に付きます。押すと、盛り上がり始めの少し前（既定は 15 秒前。設定で変えられます）へ飛びます。</li>
+<li><b>クリップの印</b>（青緑の短い線）：視聴者が作ったクリップの場面です。近いクリップは 1 本にまとめます。マウスを乗せると、そこのクリップが出ます。</li>
+<li><b>マウスの位置</b>：山や Twitch のシークバーにマウスを乗せると、その場所に縦線と点が出て、時刻と「毎分 N 件」が出ます。山の上ではプレビュー画像も出ます。盛り上がりの上では、盛り上がり始めから頂上までを塗り、盛り上がり始めに黄色い線を出します。</li>
+<li><b>山の操作</b>：クリックでその時刻へ、<kbd>Shift</kbd>+クリックでその盛り上がりの始まりの少し前へ飛びます。ホイールで拡大・縮小、ドラッグで移動、ダブルクリックで全体に戻ります。</li>
+<li><b>山の高さ</b>：山の上端を上下にドラッグすると高さが変わります（ダブルクリックで元の高さ）。高くすると、時刻の目盛りや「上端 毎分 N 件」も出ます。通常の画面と全画面で別々に覚えます。</li>
+<li><b>時刻の出し方</b>：山の下の時刻（山が低いときは右下の範囲の表示）を押すと、「配信開始から」と「時計の時刻」が切り替わります（配信のアーカイブだけ）。追っかけ再生中は「ライブから」も選べます。</li>
+<li><b>盛り上がり一覧</b>：操作バーの右のグラフのボタンで開きます。見出しを押すと並べ替えられ、クリップの一覧にも切り替えられます。カチンコのマークで、クリップそのものを新しいタブで開けます。行を右クリックすると、その場面へのリンクをコピーします。</li>
+<li><b>キー</b>：<kbd>N</kbd> で次の盛り上がり、<kbd>Shift</kbd>+<kbd>N</kbd> で前の盛り上がりへ飛びます。設定で変えられます。</li>
+<li><b>配信中</b>：Twitch のプレイヤーの巻き戻し（Turbo の人や対象のチャンネルで使える Twitch の機能）で配信をさかのぼって見ているときは、録画中のアーカイブの山が出ます。巻き戻しが使えないときは何も出ません。</li>
+</ul>
+<p class="sub">山の数字はコメントの数を数えたもので、BAN などで消えたコメントは数に入りません。初めて開いたアーカイブは、山ができるまで少し時間がかかります（10 時間の配信で 1 分ほど）。そのあとも上位の場面を細かく数え直していて、終わるまでは順位や数字が少し変わることがあります（「約」が付いた数字は見積もりです）。Twitch が少しの間問い合わせを断ったときは「Twitch が混んでいるので少し待っています」と出て、少し休んでから自動で続けます。それでも測れなかった場面は一覧に「測れませんでした」と出て、次にその動画を開いたとき測り直します。</p>
+<h2 id="privacy">プライバシー</h2>
+<ul>
+<li>この拡張機能は、見ているアーカイブのコメント・クリップ・動画の情報（長さ・開始時刻など）を、Twitch の公開されている問い合わせ口（gql.twitch.tv）から読み取ります。山の上のプレビュー画像は、Twitch の画像サーバーから読み込みます。ログインの情報やクッキーは使いません。</li>
+<li>読み取った結果のうち、保存するのは「区間ごとのコメントの数」「盛り上がりの時刻と、そこで多かった言葉（3 つまで）」「見た盛り上がりの記録」と設定だけです。コメントの本文や、だれが書いたかは保存しません。</li>
+<li>保存先はブラウザの中（chrome.storage.local）だけで、開発者を含め、外部には何も送りません。最新の 60 本を超えた古いアーカイブの分は、自動で消えます。設定画面の「消す」で、いつでも全部消せます。</li>
+<li>見たページの履歴や、ほかのサイトの情報は読み取りません。</li>
+</ul>
+</section>
+
+<section data-l="en">
+<h2 id="usage-en">How to use</h2>
+<p>Open a Twitch video (twitch.tv/videos/…) and a hill of chat activity appears right above the seek bar. Its height is the number of chat messages per minute, so the higher the hill, the busier the chat was. The hill shows and hides together with Twitch's player controls.</p>
+<ul>
+<li><b>Hype markers</b> (1, 2, 3…): the moments with the most chat per minute, placed on top of the hill. Click one to jump to just before the rise started (15 seconds before by default; you can change it in the settings).</li>
+<li><b>Clip marks</b> (short teal lines): clips viewers made. Nearby clips are grouped into one mark. Hover a mark to see its clips.</li>
+<li><b>Hover</b>: hover the hill or Twitch's seek bar to see a line and a dot at that spot, with the time and the chat rate per minute. Over the hill you also see a preview image. Over a hype moment, the hill is shaded from where the rise starts to its peak, with a yellow line at the start.</li>
+<li><b>Using the hill</b>: click to go to that time, <kbd>Shift</kbd>+click to go to just before that moment's rise. Use the wheel to zoom, drag to move, and double-click to see the whole video.</li>
+<li><b>Hill height</b>: drag the top edge of the hill up or down to change its height (double-click to reset). A taller hill also shows a time scale and the top rate. Normal and full-screen views remember their own height.</li>
+<li><b>Time format</b>: click the times below the hill (or the range label at the bottom right when the hill is low) to switch between "from stream start" and "clock time" (recorded streams only). While watching a live stream from behind, "from live" is also available.</li>
+<li><b>Hype moments list</b>: open it with the chart button in the player controls. Click a column header to sort, or switch to the clip list. The clapperboard icon opens the clip itself in a new tab. Right-click a row to copy a link to that moment.</li>
+<li><b>Keys</b>: <kbd>N</kbd> jumps to the next hype moment, <kbd>Shift</kbd>+<kbd>N</kbd> to the previous one. You can change them in the settings.</li>
+<li><b>Live streams</b>: when you rewind a live stream with the Twitch player's own rewind (a Twitch feature available with Turbo or on some channels), the hill of the recording appears. Without rewind, nothing is shown.</li>
+</ul>
+<p class="sub">The numbers come from counting chat messages. Deleted messages are not counted. The first time you open a video it takes a little while to build (about a minute for a 10-hour stream). After that the top moments are counted again in detail, so ranks and numbers may change slightly until it finishes ("~" marks an estimate). If Twitch refuses requests for a short while, "Twitch is busy, waiting a moment" appears and the extension continues by itself after a pause. A moment that still could not be read shows "Not measured" in the list and is measured again the next time you open the video.</p>
+<h2 id="privacy-en">Privacy</h2>
+<ul>
+<li>The extension reads the chat, clips and video information (such as length and start time) of the video you are watching from Twitch's public endpoint (gql.twitch.tv). Preview images over the hill are loaded from Twitch's image servers. It does not use your login or cookies.</li>
+<li>It stores only the number of chat messages per section, the time of each hype moment with its most frequent words (up to 3), which moments you have seen, and your settings. It does not store message text or who wrote it.</li>
+<li>Everything stays in your browser (chrome.storage.local). Nothing is sent anywhere else, including to the developer. Data beyond the latest 60 videos is removed automatically, and "Clear" in the settings removes it all.</li>
+<li>It does not read your browsing history or data from other sites.</li>
+</ul>
+</section>
+</main>
+<script src="i18n.js"></script><script src="help.js"></script>
+</body></html>
