@@ -33,7 +33,7 @@ async function openVideo(id, dur) {
     d = { id, binSec: stored.binSec, dens: stored.dens, at: stored.at || [], refined: stored.refined || {}, exact: stored.exact || {}, fine: stored.fine || {}, seen: Array.isArray(stored.seen) ? stored.seen : [], recording, length: Math.max(length, stored.length || 0), fetchedAt: [] };
     for (const k of Object.keys(d.fine)) if (!(d.exact[k] >= 0)) delete d.fine[k];
     for (const k of Object.keys(d.exact)) if (d.exact[k] < 0) delete d.exact[k]; // 0.11.0: 数え切れなかった区間は、上限を上げて数え直す
-    for (const k of Object.keys(d.refined)) if (d.refined[k].v !== 3) delete d.refined[k]; // 0.11.0: 盛り上がり始めの決め方を変えたので測り直す。0.22.3: 前の版で保存した「失敗」も測り直す
+    for (const k of Object.keys(d.refined)) if (d.refined[k].v !== REFINED_V) delete d.refined[k]; // 0.11.0: 盛り上がり始めの決め方を変えたので測り直す。0.22.3: 前の版で保存した「失敗」も測り直す
   } else {
     d = { id, binSec: binFor(length, recording), dens: [], at: [], refined: {}, exact: {}, fine: {}, recording, length, fetchedAt: [] };
   }

@@ -4,7 +4,7 @@
 
 **チャットが盛り上がった場面がひと目でわかり、そこへすぐ飛べる拡張機能です。**
 
-[English](README.md)
+**[Chrome ウェブストアで入れる](https://chromewebstore.google.com/detail/chat-heatmap-for-twitch/lechknjkaonjjppfkmjabgdendhagead)** · [English](README.md)
 
 ![シークバーの上のチャットの山（A〜D の説明付き）](images/overview-ja.png)
 
@@ -35,7 +35,7 @@
 
 | 場所 | 方法 |
 |---|---|
-| Chrome ウェブストア | *（公開したらリンクを入れます）* |
+| Chrome ウェブストア | [Chrome に追加](https://chromewebstore.google.com/detail/chat-heatmap-for-twitch/lechknjkaonjjppfkmjabgdendhagead) |
 
 Chrome で動きます。Edge と Vivaldi でも確かめています。ほかの Chromium をもとにしたブラウザでも動くはずです。
 
@@ -90,6 +90,8 @@ Twitch が少しの間、問い合わせを断ることがあります。拡張�
 
 ## 更新履歴
 
+- **1.0.2**：低くなだらかな盛り上がりで、盛り上がり始め（黄色の線）が頂上より後ろに置かれ、印を押すと頂上のあとから再生されることがあったのを直しました。
+- **1.0.1**：Chrome ウェブストアで公開。日本語の名前を「チャット盛り上がりマップ for Twitch」にしました。
 - **1.0.0**：初公開。チャットの山、盛り上がりの印、クリップの印、盛り上がり一覧、山の高さの変更、時刻の出し方、日本語・英語
 
 ## 問い合わせ

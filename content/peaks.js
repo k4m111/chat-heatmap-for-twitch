@@ -23,7 +23,8 @@ function peaksOf(d) {
       const bm = d.fine && d.fine[k] ? bestMinute(d, k) : null; // 0.20.0
       const rate = bm ? bm.n : Math.round(d.dens[k] * 60), counted = ex(k), exact = bm ? bm.exact : counted && d.binSec <= 60, best = bm ? bm.t : null;
       // 0.8.0: 飛び先は設定 (S.lead) で決める。from は盛り上がりの範囲の始まり (クリップの数え方・今見ている行に使う。設定に左右されない)
-      if (f && !f.failed && f.v === 3) return { i: k, t: f.t, top: best != null ? best : f.t, edge: f.jump + LEAD, from: f.jump, jump: Math.max(0, f.jump + LEAD - S.lead), rate, exact, counted, best, word: f.word || null, words: f.words || (f.word ? [f.word] : []), refined: true, fine: true };
+      // 1.0.2: 盛り上がり始めは頂上より後ろにしない (頂上は 1 分間の件数、始まりは細かい特定と、別の数え方で決めるので、なだらかな山ではずれることがあった)
+      if (f && !f.failed && f.v === REFINED_V) { const top = best != null ? best : f.t, edge = Math.min(f.jump + LEAD, top); return { i: k, t: f.t, top, edge, from: Math.max(0, edge - LEAD), jump: Math.max(0, edge - S.lead), rate, exact, counted, best, word: f.word || null, words: f.words || (f.word ? [f.word] : []), refined: true, fine: true }; }
       const ar = approxRise(raw, k, d.binSec), e0 = Math.min(ar.edge, k * d.binSec);
       return { i: k, t: (k + 0.5) * d.binSec, top: best != null ? best : (k + 0.5) * d.binSec, edge: e0, from: Math.max(0, e0 - LEAD), jump: Math.max(0, e0 - S.lead), rate, exact, counted, best, word: null, words: [], refined: false, failed: S.refineFail.has(k) };
     });
@@ -105,8 +106,9 @@ async function refine(d, i, id) {
   }
   // 0.11.0: 30 秒ならし (前後 3 つずつ)。一瞬の書き込みの山ではなく、目で見える盛り上がりの形で頂点と始まりを決める
   const sm = filled.map((v, k, a) => { let t = 0, n = 0; for (let j = k - 3; j <= k + 3; j++) if (j >= 0 && j < a.length) { t += a[j]; n++; } return t / n; });
-  const k0 = Math.min(nb - 1, Math.floor((ws0 - ws) / BUCKET));
-  let km = k0; for (let k = k0 + 1; k < nb; k++) if (sm[k] > sm[km]) km = k;
+  // 1.0.2: 頂点は、その区間 (i) の中だけで探す。頂上 (bestMinute) と同じ範囲にそろえる (前は前後の区間にはみ出して探し、頂上より後ろの山を選ぶことがあった)
+  const lo = Math.max(0, Math.min(nb - 1, Math.floor((i * d.binSec - ws) / BUCKET))), hi = Math.max(lo, Math.min(nb - 1, Math.ceil(((i + 1) * d.binSec - ws) / BUCKET) - 1));
+  let km = lo; for (let k = lo + 1; k <= hi; k++) if (sm[k] > sm[km]) km = k;
   // 0.11.0: 頂点から前へ。一瞬の落ち込みでは止めず、頂点の半分を RISE_GAP 秒続けて下回ったら、その手前を盛り上がり始めにする (最大 RISE_BACK 秒)
   let ke = km, run = 0;
   for (let k = km - 1; k >= 0 && (km - k) * BUCKET <= RISE_BACK; k--) { if (sm[k] >= sm[km] * 0.5) { ke = k; run = 0; } else if ((run += BUCKET) >= RISE_GAP) break; }
@@ -121,7 +123,7 @@ async function refine(d, i, id) {
   // 0.12.0: 上位 3 つまで (3 人以上が書いたもの)。表示は一番多かった書き方
   const words = [...tally].filter(([, n]) => n > 2).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k, n]) => ({ k: [...shown.get(k)].sort((a, b) => b[1] - a[1])[0][0], n }));
   const word = words.length ? words[0].k : null, best = words.length ? words[0].n : 0;
-  d.refined[i] = { t, jump: Math.max(0, edge - LEAD), rate: Math.round(sm[km] * 60), word: words[0] || null, words, v: 3 }; S.refineRetry.delete(i); S.refineFail.delete(i);
+  d.refined[i] = { t, jump: Math.max(0, edge - LEAD), rate: Math.round(sm[km] * 60), word: words[0] || null, words, v: REFINED_V }; S.refineRetry.delete(i); S.refineFail.delete(i);
   S.version++; scheduleSave();
   log(`refined peak ${fmt(t)}: start ${fmt(edge)}, ${d.refined[i].rate}/min, ${word ? wordText(d.refined[i].word) + ' x' + best : 'no word'} (${reqs} requests)`);
 }

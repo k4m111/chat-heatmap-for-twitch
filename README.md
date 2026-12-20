@@ -2,7 +2,7 @@
 
 **See at a glance where the chat went wild — and jump right there.**
 
-[日本語](README.ja.md)
+**[Get it on the Chrome Web Store](https://chromewebstore.google.com/detail/chat-heatmap-for-twitch/lechknjkaonjjppfkmjabgdendhagead)** · [日本語](README.ja.md)
 
 ![The chat hill above the seek bar, with labels A to D](images/overview-en.png)
 
@@ -33,7 +33,7 @@ Make the hill taller by dragging its top edge, and it also shows a time scale an
 
 | Where | How |
 |---|---|
-| Chrome Web Store | *(link will be added when published)* |
+| Chrome Web Store | [Add to Chrome](https://chromewebstore.google.com/detail/chat-heatmap-for-twitch/lechknjkaonjjppfkmjabgdendhagead) |
 
 Works in Chrome, and has been tested in Edge and Vivaldi. Other Chromium-based browsers should also work.
 
@@ -88,6 +88,8 @@ The extension runs only on twitch.tv.
 
 ## Version history
 
+- **1.0.2** — Fixed the start of a hype moment (the yellow line) sometimes being placed after its top on low, flat moments, which made a marker start playback after the peak.
+- **1.0.1** — First release on the Chrome Web Store. Japanese name: チャット盛り上がりマップ for Twitch.
 - **1.0.0** — first public release: chat hill, hype markers, clip marks, hype moments list, adjustable hill height, time formats, Japanese and English.
 
 ## Contact

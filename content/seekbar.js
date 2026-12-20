@@ -139,7 +139,7 @@ function hillAt(d, i) {
   const p = peaksOf(d).find((q) => Math.abs(q.i - k) <= 1);
   if (p) return { edge: p.edge, peak: p.top, approx: !p.fine, k: p.i }; // 0.20.1: 「頂点まで」は山の頂上 (印と同じ)
   const f = d.refined && d.refined[k]; // 0.9.1: マウスを止めて細かく測った山
-  if (f && !f.failed && f.v === 3) return { edge: f.jump + LEAD, peak: f.t, approx: false, k };
+  if (f && !f.failed && f.v === REFINED_V) return { edge: f.jump + LEAD, peak: f.t, approx: false, k };
   const ar = approxRise(S.hillRaw, k, d.binSec);
   return { edge: ar.edge, peak: ar.peak, approx: true, k };
 }
@@ -274,7 +274,7 @@ function placeHov(hov, x, W) {
   const w = hov.offsetWidth;
   hov.style.left = (elr.left - er.left + (x + 16 + w > W ? x - 16 - w : x + 16)) + 'px';
 }
-const measured = (d, k) => { const f = d.refined && d.refined[k]; return !!(f && (f.failed || f.v === 3)); };
+const measured = (d, k) => { const f = d.refined && d.refined[k]; return !!(f && (f.failed || f.v === REFINED_V)); };
 async function measureHill(d, k, tries) {
   if (S.data !== d || !S.hill || S.hill.k !== k || measured(d, k)) return;
   if (S.refining) { if (tries < 20) S.riseTimer = setTimeout(() => measureHill(d, k, tries + 1), 1000); return; } // 印を測っている途中なら待つ
